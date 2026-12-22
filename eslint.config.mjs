@@ -13,6 +13,9 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "tugtog-mockups/**",
+    "5deb-mockups/**",
+    "5deb-film/**",
+    "5deb-trio/**",
   ]),
 ]);
 

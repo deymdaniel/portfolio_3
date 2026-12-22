@@ -441,30 +441,19 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
 
                 return (
                   <figure key={image.id} className="m-0 p-0 block w-full">
-                    {image.kind === "video" && image.src ? (
+                    {image.kind === "video" ? (
                       <ShowcaseVideo media={image} isHero={isHeroMedia} />
-                    ) : image.kind === "image" && image.src ? (
+                    ) : (
                       <Image
                         src={image.src}
                         alt={image.alt}
-                        width={image.width ?? 1600}
-                        height={image.height ?? 1200}
+                        width={image.width}
+                        height={image.height}
                         quality={90}
                         preload={isPriorityImage}
                         fetchPriority={isPriorityImage ? "high" : undefined}
                         sizes="(min-width: 1024px) 42vw, 100vw"
                         className="block w-full h-auto"
-                        style={{
-                          aspectRatio: image.aspectRatio,
-                          backgroundColor: image.placeholderColor,
-                        }}
-                      />
-                    ) : (
-                      /* Solid color placeholder preserving natural aspect ratio with zero crop/stretch */
-                      <div
-                        role="img"
-                        aria-label={image.alt}
-                        className="block w-full"
                         style={{
                           aspectRatio: image.aspectRatio,
                           backgroundColor: image.placeholderColor,
