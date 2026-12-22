@@ -12,8 +12,9 @@
 - Keep the light `#FAFAFA` surface and `#202020` text consistent across all pages and components; do not add automatic dark-mode color overrides unless explicitly requested.
 
 ### Typography
-- **Primary Font**: `Neue Haas Grotesk Text` (`"Neue Haas Grotesk Text Pro"`, `"Neue Haas Grotesk Text"`, `"neue-haas-grotesk-text"`, `"Neue Haas Grotesk"`, with `"Helvetica Neue", Helvetica, Arial, sans-serif` fallback).
-- Wire any self-hosted `.woff2` files (via `next/font/local`) or Adobe Fonts kit to `--font-neue-haas-grotesk` so `--font-sans` updates globally.
+- **Body / Copy Font (`font-sans`)**: `Neue Haas Grotesk Text` (`"Neue Haas Grotesk Text Pro"`, `"Neue Haas Grotesk Text"`, `"neue-haas-grotesk-text"`, `"Neue Haas Grotesk"`, with `"Helvetica Neue", Helvetica, Arial, sans-serif` fallback).
+- **Display Font (`font-display`)**: `Neue Haas Grotesk Display` (`"Neue Haas Grotesk Display Pro"`, `"Neue Haas Grotesk Display"`, `"neue-haas-grotesk-display"`, `"Neue Haas Grotesk"`, with `"Helvetica Neue", Helvetica, Arial, sans-serif` fallback).
+- Wire any self-hosted `.woff2` files (via `next/font/local`) or Adobe Fonts kit to `--font-neue-haas-grotesk` (Text) and `--font-neue-haas-grotesk-display` (Display) so `--font-sans` and `--font-display` update globally.
 - Use `rem` (or fluid `clamp()` with `rem` bounds, keeping max `<= 2.5x` min) for font sizes, unitless `line-height`, `text-wrap: balance` on headings, and `text-wrap: pretty` on body copy.
 
 ### Site-Wide Layout Margin & Grid

@@ -1,8 +1,8 @@
 export default function Home() {
   return (
     <main className="site-grid flex-1 content-start">
-      <header className="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col items-start text-[1.5rem] font-bold leading-[1.15] tracking-[-0.03em]">
-        <h1 className="font-bold">Daniel Biacan III</h1>
+      <header className="col-span-12 sm:col-span-6 lg:col-span-4 flex flex-col items-start font-display text-[1.7rem] font-bold leading-[1.02] tracking-tight">
+        <h1>Daniel Biacan III</h1>
         <address className="not-italic flex flex-col items-start">
           <a
             href="tel:+639293877751"
