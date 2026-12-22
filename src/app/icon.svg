@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <style>
+    path { fill: #202020; }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #FAFAFA; }
+    }
+  </style>
+  <path d="M25.60 462.18 L146.13 462.18 L146.13 49.82 L25.60 49.82 Z M195.73 462.18 L316.27 462.18 L316.27 49.82 L195.73 49.82 Z M365.87 462.18 L486.40 462.18 L486.40 49.82 L365.87 49.82 Z"/>
+</svg>
