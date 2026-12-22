@@ -9,6 +9,7 @@
   --font-neue-haas-grotesk:
     "Neue Haas Grotesk Text Pro",
     "Neue Haas Grotesk Text",
+    "Haas Grot Text Trial",
     "neue-haas-grotesk-text",
     "Neue Haas Grotesk",
     "Helvetica Neue",
@@ -18,6 +19,7 @@
   --font-neue-haas-grotesk-display:
     "Neue Haas Grotesk Display Pro",
     "Neue Haas Grotesk Display",
+    "Haas Grot Disp Trial",
     "neue-haas-grotesk-display",
     "Neue Haas Grotesk",
     "Helvetica Neue",
@@ -53,4 +55,39 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--grid-gutter);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis:not(.lenis-autoToggle).lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent],
+.lenis [data-lenis-prevent-wheel],
+.lenis [data-lenis-prevent-touch],
+.lenis [data-lenis-prevent-keyboard],
+.lenis [data-lenis-prevent-vertical],
+.lenis [data-lenis-prevent-horizontal] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+
+.lenis.lenis-autoToggle {
+  transition-property: overflow;
+  transition-duration: 1ms;
+  transition-behavior: allow-discrete;
 }
