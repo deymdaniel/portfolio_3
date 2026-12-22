@@ -1,11 +1,104 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import Lenis from "lenis";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import type { Project } from "@/data/projects";
+import type { Project, ProjectImage } from "@/data/projects";
 
 const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
+
+interface ShowcaseVideoProps {
+  media: ProjectImage;
+  isHero: boolean;
+}
+
+function ShowcaseVideo({ media, isHero }: ShowcaseVideoProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = (reduce: boolean) => {
+      setPrefersReducedMotion(reduce);
+      const video = videoRef.current;
+      if (!video) return;
+      if (reduce) {
+        video.removeAttribute("autoplay");
+        video.pause();
+      }
+    };
+
+    syncMotion(mq.matches);
+    const onChange = (event: MediaQueryListEvent) => syncMotion(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !media.src) return;
+
+    const supportsNativeLazy = Object.hasOwn(
+      HTMLMediaElement.prototype,
+      "loading"
+    );
+
+    // For browsers without native <video loading="lazy">, defer source attach until near viewport
+    if (!isHero && !supportsNativeLazy && !video.getAttribute("src")) {
+      video.preload = "none";
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            if (!video.getAttribute("src") && media.src) {
+              video.src = media.src;
+              video.preload = "metadata";
+              video.load();
+            }
+            if (!prefersReducedMotion) {
+              void video.play().catch(() => {});
+            }
+          } else {
+            video.pause();
+          }
+        }
+      },
+      { rootMargin: "240px 0px" }
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [isHero, media.src, prefersReducedMotion]);
+
+  if (!media.src) return null;
+
+  const lazyAttr = isHero ? {} : ({ loading: "lazy" } as Record<string, string>);
+
+  return (
+    <video
+      ref={videoRef}
+      src={isHero ? media.src : undefined}
+      aria-label={media.alt}
+      width={media.width ?? 1920}
+      height={media.height ?? 1080}
+      autoPlay={!prefersReducedMotion}
+      loop
+      muted
+      playsInline
+      controls={prefersReducedMotion}
+      preload={isHero ? "auto" : "metadata"}
+      {...lazyAttr}
+      className="block w-full h-auto"
+      style={{
+        aspectRatio: media.aspectRatio,
+        backgroundColor: media.placeholderColor,
+      }}
+    />
+  );
+}
 
 interface PortfolioShowcaseProps {
   projects: Project[];
@@ -329,7 +422,7 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
           id="project-strip"
           className="col-span-12 lg:col-span-5 flex flex-col gap-0"
         >
-          {projects.map((project) => (
+          {projects.map((project, projectIndex) => (
             <section
               key={project.id}
               id={`project-${project.id}`}
@@ -338,20 +431,49 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
               aria-label={project.name}
               className="flex flex-col gap-0 outline-none"
             >
-              {project.images.map((image) => (
-                <figure key={image.id} className="m-0 p-0 block w-full">
-                  {/* Solid color placeholder preserving natural aspect ratio with zero crop/stretch */}
-                  <div
-                    role="img"
-                    aria-label={image.alt}
-                    className="block w-full"
-                    style={{
-                      aspectRatio: image.aspectRatio,
-                      backgroundColor: image.placeholderColor,
-                    }}
-                  />
-                </figure>
-              ))}
+              {project.images.map((image, imageIndex) => {
+                const isFirstProject = projectIndex === 0;
+                const isHeroMedia = isFirstProject && imageIndex === 0;
+                const isPriorityImage =
+                  isFirstProject &&
+                  image.kind === "image" &&
+                  imageIndex <= 1;
+
+                return (
+                  <figure key={image.id} className="m-0 p-0 block w-full">
+                    {image.kind === "video" && image.src ? (
+                      <ShowcaseVideo media={image} isHero={isHeroMedia} />
+                    ) : image.kind === "image" && image.src ? (
+                      <Image
+                        src={image.src}
+                        alt={image.alt}
+                        width={image.width ?? 1600}
+                        height={image.height ?? 1200}
+                        quality={90}
+                        preload={isPriorityImage}
+                        fetchPriority={isPriorityImage ? "high" : undefined}
+                        sizes="(min-width: 1024px) 42vw, 100vw"
+                        className="block w-full h-auto"
+                        style={{
+                          aspectRatio: image.aspectRatio,
+                          backgroundColor: image.placeholderColor,
+                        }}
+                      />
+                    ) : (
+                      /* Solid color placeholder preserving natural aspect ratio with zero crop/stretch */
+                      <div
+                        role="img"
+                        aria-label={image.alt}
+                        className="block w-full"
+                        style={{
+                          aspectRatio: image.aspectRatio,
+                          backgroundColor: image.placeholderColor,
+                        }}
+                      />
+                    )}
+                  </figure>
+                );
+              })}
             </section>
           ))}
         </main>

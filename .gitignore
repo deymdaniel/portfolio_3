@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated portfolio mockups & prompts
+/tugtog-mockups/
+/tugtog-mockups/MOCKUPS.md

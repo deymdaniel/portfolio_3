@@ -1,8 +1,15 @@
 export interface ProjectImage {
   id: string;
+  /** Media kind: real image, looping video, or omitted for solid placeholder */
+  kind?: "image" | "video";
+  /** Public asset path (e.g. "/projects/tugtog/01-home-screen.jpg") */
+  src?: string;
+  /** Intrinsic media dimensions to prevent layout shift */
+  width?: number;
+  height?: number;
   /** Natural aspect ratio (e.g. "4 / 3") so images fill all 5 columns with zero cropping or stretching */
   aspectRatio: string;
-  /** Temporary solid color placeholder until real project imagery is supplied */
+  /** Solid color surface shown while loading or as a temporary placeholder */
   placeholderColor: string;
   /** Optional per-image caption for the hybrid readout in columns 10-12 */
   caption?: string;
@@ -19,6 +26,56 @@ export interface Project {
 }
 
 export const PROJECTS: Project[] = [
+  {
+    id: "tugtog",
+    name: "TugTog",
+    year: "2026",
+    role: "Product Design, Mobile Engineering",
+    description:
+      "A peer-to-peer mobile marketplace for buying and selling vinyl records and CDs in the Philippines. It has a barcode scanner for quick metadata lookup, plus in-app chat with offers, buyer protection, and local courier integration.",
+    images: [
+      {
+        id: "tugtog-03-scanner",
+        kind: "video",
+        src: "/projects/tugtog/03-scanner.webm",
+        width: 1920,
+        height: 1080,
+        aspectRatio: "16 / 9",
+        placeholderColor: "#18181B",
+        alt: "TugTog barcode scanner and batch listing queue motion showcase",
+      },
+      {
+        id: "tugtog-01-home",
+        kind: "image",
+        src: "/projects/tugtog/01-home-screen.jpg",
+        width: 1536,
+        height: 2048,
+        aspectRatio: "3 / 4",
+        placeholderColor: "#D8D8D8",
+        alt: "TugTog dark-mode marketplace home screen held in hand on iPhone 17",
+      },
+      {
+        id: "tugtog-02-icon",
+        kind: "image",
+        src: "/projects/tugtog/02-app-icon-dock.jpg",
+        width: 2560,
+        height: 1440,
+        aspectRatio: "16 / 9",
+        placeholderColor: "#C8BAFA",
+        alt: "TugTog vinyl app icon displayed in the dark iOS dock on a lavender studio backdrop",
+      },
+      {
+        id: "tugtog-04-buyer",
+        kind: "video",
+        src: "/projects/tugtog/04-buyer.webm",
+        width: 1920,
+        height: 1080,
+        aspectRatio: "16 / 9",
+        placeholderColor: "#D8D8D8",
+        alt: "TugTog buyer journey from exploring listings to sending an in-chat offer",
+      },
+    ],
+  },
   {
     id: "solstice",
     name: "Solstice",
