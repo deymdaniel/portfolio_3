@@ -327,16 +327,10 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
   return (
     <MotionConfig reducedMotion="user">
       <div className="site-grid flex-1 items-start">
-        {/* Columns 1–3: Static identity & contact header */}
-        <header className="col-span-12 lg:col-start-1 lg:col-span-3 lg:row-start-1 lg:sticky lg:top-[8px] lg:self-start flex flex-col items-start max-w-full">
+        {/* Columns 1–3: Static identity, contact header & bio below viewport center */}
+        <header className="col-span-12 lg:col-start-1 lg:col-span-3 lg:row-start-1 lg:sticky lg:top-[8px] lg:h-[calc(100dvh-16px)] lg:self-start flex flex-col items-start max-w-full">
           <h1>Daniel Biacan III</h1>
-          <address className="flex flex-col items-start max-w-full">
-            <a
-              href="tel:+639293877751"
-              className="transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-            >
-              +63 929 387 7751
-            </a>
+          <address className="not-italic flex flex-col items-start max-w-full">
             <a
               href="mailto:danielbiacaniii@gmail.com"
               className="break-all sm:break-normal transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
@@ -344,6 +338,19 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
               danielbiacaniii@gmail.com
             </a>
           </address>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            CV
+          </a>
+          <p className="mt-3 lg:mt-0 lg:absolute lg:top-1/2 lg:left-0 lg:right-0 indent-[4em] text-pretty">
+            Student based in Manila, Philippines focused on product design and
+            development. I build mobile and web apps from interface design
+            through working software. Open to work and collaborations.
+          </p>
         </header>
 
         {/* Mobile / Tablet sticky project bar (< lg) */}
@@ -406,7 +413,7 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
                       {activeProject.year} — {activeProject.techStack}
                     </span>
                   </div>
-                  <p className="mt-1.5 indent-[4em] text-pretty">
+                  <p className="mt-1.5 text-pretty">
                     {activeProject.description}
                   </p>
                 </div>
@@ -441,7 +448,7 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
                   </span>
                 </div>
                 <p className="text-foreground/50">{project.techStack}</p>
-                <p className="mt-[1.2em] indent-[4em] text-pretty">
+                <p className="mt-[1.2em] text-pretty">
                   {project.description}
                 </p>
               </aside>

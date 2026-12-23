@@ -28,6 +28,7 @@
     color: var(--foreground);
     font-family: var(--font-sans);
     font-size: 12px;
+    font-weight: 500;
     line-height: 1.2;
     overflow-wrap: break-word;
   }
