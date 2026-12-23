@@ -14,7 +14,11 @@ interface ShowcaseVideoProps {
 }
 
 function ShowcaseVideo({ media, isHero }: ShowcaseVideoProps) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const hasTriggeredLoadRef = useRef(isHero);
+  const [shouldLoad, setShouldLoad] = useState(isHero);
+  const [isVideoReady, setIsVideoReady] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
   useEffect(() => {
@@ -35,29 +39,50 @@ function ShowcaseVideo({ media, isHero }: ShowcaseVideoProps) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // Preload non-hero videos well before they enter the viewport (without competing with the hero)
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !media.src) return;
+    if (isHero || shouldLoad) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const supportsNativeLazy = Object.hasOwn(
-      HTMLMediaElement.prototype,
-      "loading"
+    const preloadObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setShouldLoad(true);
+          preloadObserver.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" }
     );
 
-    // For browsers without native <video loading="lazy">, defer source attach until near viewport
-    if (!isHero && !supportsNativeLazy && !video.getAttribute("src")) {
-      video.preload = "none";
+    preloadObserver.observe(container);
+    return () => preloadObserver.disconnect();
+  }, [isHero, shouldLoad]);
+
+  // Trigger <video> load when non-hero <source> tags mount, or reveal immediately if already buffered
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+
+    if (!hasTriggeredLoadRef.current) {
+      hasTriggeredLoadRef.current = true;
+      video.load();
     }
 
-    const observer = new IntersectionObserver(
+    if (video.readyState >= 2) {
+      setIsVideoReady(true);
+    }
+  }, [shouldLoad]);
+
+  // Play when near/in viewport, pause when scrolled away
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+
+    const playbackObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            if (!video.getAttribute("src") && media.src) {
-              video.src = media.src;
-              video.preload = "metadata";
-              video.load();
-            }
             if (!prefersReducedMotion) {
               void video.play().catch(() => {});
             }
@@ -66,37 +91,71 @@ function ShowcaseVideo({ media, isHero }: ShowcaseVideoProps) {
           }
         }
       },
-      { rootMargin: "240px 0px" }
+      { rootMargin: "200px 0px" }
     );
 
-    observer.observe(video);
-    return () => observer.disconnect();
-  }, [isHero, media.src, prefersReducedMotion]);
+    playbackObserver.observe(video);
+    return () => playbackObserver.disconnect();
+  }, [shouldLoad, prefersReducedMotion]);
 
   if (!media.src) return null;
 
-  const lazyAttr = isHero ? {} : ({ loading: "lazy" } as Record<string, string>);
+  const markReady = () => {
+    setIsVideoReady(true);
+  };
+
+  const showVideo = isVideoReady || prefersReducedMotion;
 
   return (
-    <video
-      ref={videoRef}
-      src={isHero ? media.src : undefined}
-      aria-label={media.alt}
-      width={media.width ?? 1920}
-      height={media.height ?? 1080}
-      autoPlay={!prefersReducedMotion}
-      loop
-      muted
-      playsInline
-      controls={prefersReducedMotion}
-      preload={isHero ? "auto" : "metadata"}
-      {...lazyAttr}
-      className="block w-full h-auto"
+    <div
+      ref={containerRef}
+      className="relative w-full overflow-hidden"
       style={{
         aspectRatio: media.aspectRatio,
         backgroundColor: media.placeholderColor,
       }}
-    />
+    >
+      {media.poster && (
+        <Image
+          src={media.poster}
+          alt={media.alt}
+          width={media.width}
+          height={media.height}
+          quality={90}
+          preload={isHero}
+          fetchPriority={isHero ? "high" : undefined}
+          sizes="(min-width: 1024px) 42vw, 100vw"
+          className="block w-full h-full object-cover"
+          aria-hidden={showVideo}
+        />
+      )}
+      <video
+        ref={videoRef}
+        aria-label={media.alt}
+        width={media.width}
+        height={media.height}
+        poster={media.poster}
+        autoPlay={!prefersReducedMotion}
+        loop
+        muted
+        playsInline
+        controls={prefersReducedMotion}
+        preload={shouldLoad ? "auto" : "none"}
+        onLoadedData={markReady}
+        onCanPlay={markReady}
+        onPlaying={markReady}
+        className={`absolute inset-0 block w-full h-full object-cover transition-opacity duration-200 ${
+          showVideo ? "opacity-100" : "opacity-0"
+        }`}
+      >
+        {shouldLoad && (
+          <>
+            <source src={media.src} type="video/webm" />
+            {media.mp4Src && <source src={media.mp4Src} type="video/mp4" />}
+          </>
+        )}
+      </video>
+    </div>
   );
 }
 
@@ -461,7 +520,7 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
                   const isPriorityImage =
                     isFirstProject &&
                     image.kind === "image" &&
-                    imageIndex <= 1;
+                    imageIndex === 0;
 
                   return (
                     <figure key={image.id} className="m-0 p-0 block w-full">

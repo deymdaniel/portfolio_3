@@ -4,6 +4,10 @@ export interface ProjectImage {
   kind: "image" | "video";
   /** Public asset path (e.g. "/projects/tugtog/01-home-screen.jpg") */
   src: string;
+  /** Optional fast-start H.264 MP4 fallback for video items */
+  mp4Src?: string;
+  /** Optional first-frame poster image shown immediately while video buffers */
+  poster?: string;
   /** Intrinsic media dimensions to prevent layout shift */
   width: number;
   height: number;
@@ -38,6 +42,8 @@ export const PROJECTS: Project[] = [
         id: "tugtog-03-scanner",
         kind: "video",
         src: "/projects/tugtog/03-scanner.webm",
+        mp4Src: "/projects/tugtog/03-scanner.mp4",
+        poster: "/projects/tugtog/03-scanner-poster.jpg",
         width: 1920,
         height: 1080,
         aspectRatio: "16 / 9",
@@ -68,6 +74,8 @@ export const PROJECTS: Project[] = [
         id: "tugtog-04-buyer",
         kind: "video",
         src: "/projects/tugtog/04-buyer.webm",
+        mp4Src: "/projects/tugtog/04-buyer.mp4",
+        poster: "/projects/tugtog/04-buyer-poster.jpg",
         width: 1920,
         height: 1080,
         aspectRatio: "16 / 9",
@@ -98,10 +106,12 @@ export const PROJECTS: Project[] = [
         id: "5deb-02-film",
         kind: "video",
         src: "/projects/5deb/02-5deb-film.webm",
+        mp4Src: "/projects/5deb/02-5deb-film.mp4",
+        poster: "/projects/5deb/02-5deb-film-poster.jpg",
         width: 1080,
         height: 1440,
         aspectRatio: "3 / 4",
-        placeholderColor: "#000000",
+        placeholderColor: "#F4F4F5",
         alt: "5DEB Marketing product showcase film highlighting order dispatch, thermal receipts, and branch workflows",
       },
       {
@@ -118,10 +128,12 @@ export const PROJECTS: Project[] = [
         id: "5deb-04-trio",
         kind: "video",
         src: "/projects/5deb/04-5deb-trio.webm",
+        mp4Src: "/projects/5deb/04-5deb-trio.mp4",
+        poster: "/projects/5deb/04-5deb-trio-poster.jpg",
         width: 1920,
         height: 1080,
         aspectRatio: "16 / 9",
-        placeholderColor: "#000000",
+        placeholderColor: "#F4F4F5",
         alt: "5DEB Marketing multi-screen motion showcase across desktop and mobile operations",
       },
     ],
