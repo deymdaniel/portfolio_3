@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
-const siteName = "Daniel Biacan III";
-const siteTitle = "Daniel Biacan III — Product Design & Engineering";
+const siteTitle = "Daniel Biacan III";
 const siteDescription =
   "Computer Science student based in Manila, Philippines focused on product design and mobile & web development.";
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
-  name: siteName,
+  name: siteTitle,
   url: "https://danielbiacan.com",
   email: "mailto:danielbiacaniii@gmail.com",
   jobTitle: "Product Designer & Software Developer",
@@ -37,7 +36,6 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: "https://danielbiacan.com",
-    siteName,
     type: "website",
     images: [
       {
