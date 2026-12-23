@@ -398,6 +398,22 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
             </a>
           </address>
           <a
+            href="https://github.com/deymdaniel"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/danielbiacan/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+          >
+            LinkedIn
+          </a>
+          <a
             href="/resume.pdf"
             target="_blank"
             rel="noopener noreferrer"
