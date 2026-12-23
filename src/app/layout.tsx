@@ -38,8 +38,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="antialiased">
-      <body className="min-h-dvh flex flex-col bg-background text-foreground font-sans p-[8px]">
+    <html lang="en">
+      <body className="min-h-dvh flex flex-col bg-background text-foreground p-[8px]">
         {children}
         <Analytics />
       </body>

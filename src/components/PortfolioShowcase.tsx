@@ -328,9 +328,9 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
     <MotionConfig reducedMotion="user">
       <div className="site-grid flex-1 items-start">
         {/* Columns 1–3: Static identity & contact header */}
-        <header className="col-span-12 lg:col-span-3 lg:sticky lg:top-[8px] lg:self-start flex flex-col items-start font-display text-[clamp(1.35rem,5vw,1.7rem)] lg:text-[clamp(1.05rem,1.42vw,1.7rem)] font-bold leading-[1.02] tracking-tight max-w-full">
+        <header className="col-span-12 lg:col-start-1 lg:col-span-3 lg:row-start-1 lg:sticky lg:top-[8px] lg:self-start flex flex-col items-start max-w-full">
           <h1>Daniel Biacan III</h1>
-          <address className="not-italic flex flex-col items-start max-w-full">
+          <address className="flex flex-col items-start max-w-full">
             <a
               href="tel:+639293877751"
               className="transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
@@ -347,13 +347,13 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
         </header>
 
         {/* Mobile / Tablet sticky project bar (< lg) */}
-        <div className="lg:hidden col-span-12 sticky top-0 z-20 mt-4 bg-background/95 py-2 backdrop-blur-xs border-y border-foreground/10 font-sans">
+        <div className="lg:hidden col-span-12 sticky top-0 z-20 mt-4 bg-background/95 py-2 backdrop-blur-xs border-y border-foreground/10">
           <div className="flex items-center justify-between gap-3">
             <nav
               aria-label="Projects"
               className="flex-1 min-w-0 overflow-x-auto no-scrollbar"
             >
-              <ul className="flex items-center gap-3 text-[0.75rem] font-bold leading-[1.35]">
+              <ul className="flex items-center gap-3">
                 {projects.map((project) => {
                   const isActive = project.id === activeProject.id;
                   return (
@@ -362,7 +362,7 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
                         href={`#project-${project.id}`}
                         aria-current={isActive ? "location" : undefined}
                         onClick={(e) => handleProjectSelect(e, project)}
-                        className={`inline-flex min-h-[32px] items-center font-bold text-foreground transition-opacity duration-300 ease-out focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
+                        className={`inline-flex min-h-[32px] items-center transition-opacity duration-300 ease-out focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
                           isActive
                             ? "opacity-100"
                             : "opacity-60 hover:opacity-100"
@@ -376,13 +376,13 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
               </ul>
             </nav>
 
-            <div className="flex items-center shrink-0 text-[0.75rem]">
+            <div className="flex items-center shrink-0">
               <button
                 type="button"
                 aria-expanded={mobileDetailsOpen}
                 aria-controls="mobile-project-details"
                 onClick={() => setMobileDetailsOpen((open) => !open)}
-                className="inline-flex min-h-[32px] items-center px-1.5 font-bold text-foreground transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
+                className="inline-flex min-h-[32px] items-center px-1.5 transition-opacity duration-200 hover:opacity-60 focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground"
               >
                 {mobileDetailsOpen ? "Close" : "Info"}
               </button>
@@ -399,16 +399,14 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
                 transition={{ duration: 0.24, ease: EDITORIAL_EASE }}
                 className="overflow-hidden"
               >
-                <div className="pt-3 pb-1 text-[0.75rem] font-bold leading-[1.45]">
+                <div className="pt-3 pb-1">
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="text-foreground">
-                      {activeProject.name}
-                    </span>
-                    <span className="text-foreground/60">
-                      {activeProject.year} — {activeProject.role}
+                    <span>{activeProject.name}</span>
+                    <span>
+                      {activeProject.year} — {activeProject.techStack}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-foreground text-pretty">
+                  <p className="mt-1.5 indent-[4em] text-pretty">
                     {activeProject.description}
                   </p>
                 </div>
@@ -417,10 +415,10 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
           </AnimatePresence>
         </div>
 
-        {/* Columns 4–8: Continuous scrollable strip of uncropped, full-width project images */}
+        {/* Columns 5–12: Each project pairs its sticky details (cols 5–7) with its image strip (cols 8–12) */}
         <main
           id="project-strip"
-          className="col-span-12 lg:col-span-5 flex flex-col gap-0"
+          className="col-span-12 lg:col-start-5 lg:col-span-8 lg:row-start-1 flex flex-col gap-[8px]"
         >
           {projects.map((project, projectIndex) => (
             <section
@@ -429,100 +427,68 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
               ref={registerProjectRef(project.id)}
               tabIndex={-1}
               aria-label={project.name}
-              className="flex flex-col gap-0 outline-none"
+              className="flex flex-col gap-0 outline-none lg:grid lg:grid-cols-8 lg:gap-[8px] lg:items-start"
             >
-              {project.images.map((image, imageIndex) => {
-                const isFirstProject = projectIndex === 0;
-                const isHeroMedia = isFirstProject && imageIndex === 0;
-                const isPriorityImage =
-                  isFirstProject &&
-                  image.kind === "image" &&
-                  imageIndex <= 1;
+              {/* Columns 5–7: Sticky until this project ends, then pushed up by the next project */}
+              <aside
+                aria-label={`${project.name} details`}
+                className="hidden lg:block lg:col-span-3 lg:sticky lg:top-[8px] lg:self-start lg:pb-4"
+              >
+                <div className="flex items-baseline justify-between gap-2">
+                  <h2>{project.name}</h2>
+                  <span className="text-foreground/50 tabular-nums shrink-0">
+                    {project.year}
+                  </span>
+                </div>
+                <p className="text-foreground/50">{project.techStack}</p>
+                <p className="mt-[1.2em] indent-[4em] text-pretty">
+                  {project.description}
+                </p>
+              </aside>
 
-                return (
-                  <figure key={image.id} className="m-0 p-0 block w-full">
-                    {image.kind === "video" ? (
-                      <ShowcaseVideo media={image} isHero={isHeroMedia} />
-                    ) : (
-                      <Image
-                        src={image.src}
-                        alt={image.alt}
-                        width={image.width}
-                        height={image.height}
-                        quality={90}
-                        preload={isPriorityImage}
-                        fetchPriority={isPriorityImage ? "high" : undefined}
-                        sizes="(min-width: 1024px) 42vw, 100vw"
-                        className="block w-full h-auto"
-                        style={{
-                          aspectRatio: image.aspectRatio,
-                          backgroundColor: image.placeholderColor,
-                        }}
-                      />
-                    )}
-                  </figure>
-                );
-              })}
+              {/* Columns 8–12: Continuous scrollable strip of uncropped, full-width project images */}
+              <div className="flex flex-col gap-[8px] lg:col-span-5">
+                {project.images.map((image, imageIndex) => {
+                  const isFirstProject = projectIndex === 0;
+                  const isHeroMedia = isFirstProject && imageIndex === 0;
+                  const isPriorityImage =
+                    isFirstProject &&
+                    image.kind === "image" &&
+                    imageIndex <= 1;
+
+                  return (
+                    <figure key={image.id} className="m-0 p-0 block w-full">
+                      {image.kind === "video" ? (
+                        <ShowcaseVideo media={image} isHero={isHeroMedia} />
+                      ) : (
+                        <Image
+                          src={image.src}
+                          alt={image.alt}
+                          width={image.width}
+                          height={image.height}
+                          quality={90}
+                          preload={isPriorityImage}
+                          fetchPriority={isPriorityImage ? "high" : undefined}
+                          sizes="(min-width: 1024px) 42vw, 100vw"
+                          className="block w-full h-auto"
+                          style={{
+                            aspectRatio: image.aspectRatio,
+                            backgroundColor: image.placeholderColor,
+                          }}
+                        />
+                      )}
+                    </figure>
+                  );
+                })}
+              </div>
             </section>
           ))}
         </main>
-
-        {/* Column 9: Static project index */}
-        <nav
-          aria-label="Project index"
-          className="hidden lg:block lg:col-span-1 lg:sticky lg:top-[8px] lg:self-start font-sans"
-        >
-          <ul className="flex flex-col items-start gap-[2px] text-[0.75rem] font-bold leading-[1.35]">
-            {projects.map((project) => {
-              const isActive = project.id === activeProject.id;
-              return (
-                <li key={project.id} className="w-full">
-                  <a
-                    href={`#project-${project.id}`}
-                    aria-current={isActive ? "location" : undefined}
-                    onClick={(e) => handleProjectSelect(e, project)}
-                    className={`inline-flex py-[2px] items-center font-bold text-foreground transition-opacity duration-300 ease-out focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-foreground ${
-                      isActive ? "opacity-100" : "opacity-60 hover:opacity-100"
-                    }`}
-                  >
-                    {project.name}
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-
-        {/* Columns 10–12: Static project details (updates per project) */}
-        <aside
-          aria-label="Project details"
-          className="hidden lg:flex lg:col-span-3 lg:sticky lg:top-[8px] lg:self-start lg:flex-col font-sans"
-        >
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={activeProject.id}
-              initial={{ opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -4 }}
-              transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-              className="text-[0.75rem] font-bold leading-[1.4]"
-            >
-              <div className="flex items-baseline justify-between gap-3">
-                <h2 className="text-foreground text-balance">
-                  {activeProject.name}
-                </h2>
-                <span className="tabular-nums text-foreground/60 shrink-0">
-                  {activeProject.year}
-                </span>
-              </div>
-              <p className="mt-0.5 text-foreground/60">{activeProject.role}</p>
-              <p className="mt-3 text-foreground text-pretty">
-                {activeProject.description}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-        </aside>
       </div>
+
+      <footer className="mt-4 lg:mt-0 lg:fixed lg:bottom-[8px] lg:left-[8px] text-foreground/50">
+        © 2026 Daniel Biacan III
+      </footer>
     </MotionConfig>
   );
 }

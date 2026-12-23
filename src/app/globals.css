@@ -6,34 +6,15 @@
   --site-margin: 8px;
   --grid-columns: 12;
   --grid-gutter: 8px;
-  --font-neue-haas-grotesk:
-    "Neue Haas Grotesk Text Pro",
-    "Neue Haas Grotesk Text",
-    "Haas Grot Text Trial",
-    "neue-haas-grotesk-text",
-    "Neue Haas Grotesk",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif;
-  --font-neue-haas-grotesk-display:
-    "Neue Haas Grotesk Display Pro",
-    "Neue Haas Grotesk Display",
-    "Haas Grot Disp Trial",
-    "neue-haas-grotesk-display",
-    "Neue Haas Grotesk",
-    "Helvetica Neue",
-    Helvetica,
-    Arial,
-    sans-serif;
+  --font-helvetica-neue: "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-neue-haas-grotesk);
-  --font-display: var(--font-neue-haas-grotesk-display);
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: var(--font-helvetica-neue);
+  --font-display: var(--font-helvetica-neue);
+  --font-mono: var(--font-helvetica-neue);
 }
 
 @layer base {
@@ -46,7 +27,8 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
-    line-height: 1.5;
+    font-size: 12px;
+    line-height: 1.2;
     overflow-wrap: break-word;
   }
 }

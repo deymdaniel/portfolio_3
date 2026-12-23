@@ -20,7 +20,7 @@ export interface Project {
   id: string;
   name: string;
   year: string;
-  role: string;
+  techStack: string;
   description: string;
   images: ProjectImage[];
 }
@@ -30,7 +30,7 @@ export const PROJECTS: Project[] = [
     id: "tugtog",
     name: "TugTog",
     year: "2026",
-    role: "Product Design, Mobile Engineering",
+    techStack: "Flutter, Riverpod, Supabase",
     description:
       "A peer-to-peer mobile marketplace for buying and selling vinyl records and CDs in the Philippines. It has a barcode scanner for quick metadata lookup, plus in-app chat with offers, buyer protection, and local courier integration.",
     images: [
@@ -80,7 +80,7 @@ export const PROJECTS: Project[] = [
     id: "5deb",
     name: "5DEB",
     year: "2026",
-    role: "Product Design, Web Engineering",
+    techStack: "React, TypeScript, Tailwind CSS, Firebase",
     description:
       "A point-of-sale and operations web app for a multi-branch LPG distributor in Metro Manila. It handles order dispatch, wholesale and branch pricing, 80mm thermal receipt printing, daily expenses and cash remittances, and customer refill cycle tracking.",
     images: [
