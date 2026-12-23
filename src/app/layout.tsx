@@ -4,7 +4,7 @@ import "./globals.css";
 
 const siteTitle = "Daniel Biacan III";
 const siteDescription =
-  "Computer Science student based in Manila, Philippines focused on product design and mobile & web development.";
+  "Computer Science student based in Manila, Philippines, focused on product design, mobile, and web development.";
 
 const personJsonLd = {
   "@context": "https://schema.org",
