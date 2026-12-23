@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/projects/tugtog/02-app-icon-dock.jpg",
-        width: 2560,
-        height: 1440,
-        alt: "Daniel Biacan III Portfolio",
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Daniel Biacan III — Product Design & Engineering Portfolio",
       },
     ],
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/projects/tugtog/02-app-icon-dock.jpg"],
+    images: ["/og-image.png"],
   },
 };
 
