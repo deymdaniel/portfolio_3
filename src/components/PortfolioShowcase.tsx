@@ -406,9 +406,10 @@ export function PortfolioShowcase({ projects }: PortfolioShowcaseProps) {
             CV
           </a>
           <p className="mt-3 lg:mt-0 lg:absolute lg:top-1/2 lg:left-0 lg:right-0 indent-[4em] text-pretty">
-            Student based in Manila, Philippines focused on product design and
-            development. I build mobile and web apps from interface design
-            through working software. Open to work and collaborations.
+            Computer Science student based in Manila, Philippines focused on
+            product design and development. I build mobile and web apps from
+            interface design through working software. Open to work and
+            collaborations.
           </p>
         </header>
 
